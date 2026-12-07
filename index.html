@@ -178,6 +178,8 @@ body.classic .partners{display:none}
         ['배우자 출산휴가는 며칠인가요?','공단 취업규칙의 특별휴가 기준으로 20일이며, 다태아의 경우 25일입니다. 출산예정일 50일 전부터 실제 출산일로부터 120일 이내까지 사용할 수 있으며, 최대 3회 분할할 수 있습니다. 이 기준은 2026년 9월 18일부터 적용됩니다.','취업규칙(2026.9.22. 개정) 제25조 제1호 다목·제30조 제2항·제24차 개정 부칙 제3조'],
         ['임신 중 근로시간 단축은?','임신 후 12주 이내 또는 32주 이후인 직원은 1일 2시간의 근로시간 단축을 신청할 수 있으며, 이를 이유로 임금을 삭감할 수 없습니다.','취업규칙(2026.9.22. 개정) 제12조의4'],
         ['육아기 근로시간 단축은?','만 12세 이하 또는 초등학교 6학년 이하의 자녀를 양육하는 직원이 신청할 수 있습니다. 단축 후 근로시간은 주 15시간 이상 35시간 이하이며, 기본 사용기간은 1년 이내입니다. 최초 1년의 육아휴직 중 사용하지 않은 기간의 두 배를 더할 수 있습니다.','취업규칙(2026.9.22. 개정) 제12조의6'],
+        ['아픈 아이를 돌보려고 하루 쉬려면?','자녀의 질병으로 돌봄이 필요하면 가족돌봄휴가를 신청할 수 있습니다. 공단 기준 연간 10일 범위이며 다른 가족돌봄휴가 사용일도 합산합니다. 질병 사유로 미성년 또는 장애인 자녀를 돌보면 연 2일까지 유급이며, 자녀가 2명 이상이거나 장애인인 경우 또는 한부모인 경우에는 3일까지 유급입니다.','취업규칙 제25조 제9·10호'],
+        ['아픈 아이를 돌보며 근무시간을 줄이려면?','자녀의 질병이나 사고로 돌봄이 필요하면 가족돌봄 등을 위한 근로시간 단축을 신청할 수 있습니다. 단축 기간은 1년 이내이며, 합리적인 이유가 있으면 추가로 2년 범위에서 연장할 수 있습니다. 대체인력 채용이 불가능하거나 업무수행에 중대한 지장이 우려되면 허용되지 않을 수 있습니다. 희망 근무시간과 기간을 정해 담당부서에 신청 절차를 확인하세요.','취업규칙 제12조의5'],
         ['가족돌봄휴가·근로시간 단축은?','공단 취업규칙에서는 일정 사유에 해당하면 연간 10일 범위의 가족돌봄휴가를 사용할 수 있습니다. 원칙적으로 무급이며, 규정상 자녀 돌봄은 연 2일(자녀가 2명 이상이거나 장애인인 경우 또는 한부모인 경우 3일)까지 유급입니다. 질병·사고·노령 사유로 자녀를 돌볼 때 유급 대상은 미성년 또는 장애인 자녀입니다. 가족의 질병·사고·노령 등으로 장기간 돌봄이 필요한 경우 가족돌봄 등을 위한 근로시간 단축도 신청할 수 있습니다.','취업규칙(2026.9.22. 개정) 제25조 제9·10호·제12조의5']],
       '직장 내 괴롭힘 및 고충상담':[
         ['직장 내 괴롭힘이란?','직장에서의 지위 또는 관계 등의 우위를 이용해 업무상 적정범위를 넘어 다른 직원에게 신체적·정신적 고통을 주거나 근무환경을 악화시키는 행위를 말합니다.','직장 내 괴롭힘 예방 및 대응지침'],
@@ -287,9 +289,14 @@ body.classic .partners{display:none}
     }
     const birthTopic='임신·출산·육아 관련 제도';
     const birthQuestions={birth:'출산전후휴가는 며칠인가요?',partner:'배우자 출산휴가는 며칠인가요?'};
+    const careQuestions=['아픈 아이를 돌보려고 하루 쉬려면?','아픈 아이를 돌보며 근무시간을 줄이려면?'];
     function everydayLeaveQuestions(query){
-      if(/(?:아이|자녀|애)(?:가|는|를)?(?:너무|많이|갑자기)?(?:아파|아프|아픈|다쳐|다쳤|입원)/.test(query))
-        return ['가족돌봄휴가·근로시간 단축은?'];
+      if(/(?:아이|자녀|애)(?:가|는|를)?(?:너무|많이|갑자기)?(?:아파|아프|아픈|다쳐|다쳤|입원)/.test(query)){
+        const shorter=/시간(?:을|만)?(?:줄|단축)|단축근무|일찍퇴근/.test(query);
+        const dayOff=/하루(?:만)?(?:쉬|쉴)|휴가|하루빠|일을쉬|쉬고싶|쉴수/.test(query);
+        if(shorter!==dayOff)return [careQuestions[shorter?1:0]];
+        return careQuestions;
+      }
       if(!/출산|아이를?낳|아기를?낳/.test(query))return [];
       if(/육아휴직|근로시간단축|유산|사산|상담|신고/.test(query))return [];
       if(/(?:배우자|아내|와이프|부인)(?:의|가|는|이)?(?:곧|다음달|이번달|최근에)?(?:출산|아이를?낳|아기를?낳)/.test(query))return [birthQuestions.partner];
@@ -311,7 +318,7 @@ body.classic .partners{display:none}
           const leaveQuestions=everydayLeaveQuestions(query);
           for(const title of leaveQuestions)matches.push([birthTopic,menu[birthTopic].find(row=>row[0]===title)]);
           for(const [words,group,title] of keywordLinks){
-            if(leaveQuestions.length&&Object.values(birthQuestions).includes(title))continue;
+            if(leaveQuestions.length&&(Object.values(birthQuestions).includes(title)||title==='가족돌봄휴가·근로시간 단축은?'))continue;
             const subject = title==='출산전후휴가는 며칠인가요?' ? query.replace(/배우자(?:의)?출산(?:전후)?휴가/g,'') : query;
             if(words.some(word=>subject.includes(norm(word)))){
               const row=menu[group].find(x=>x[0]===title);
@@ -324,7 +331,7 @@ body.classic .partners{display:none}
             ['성희롱·성폭력 상담',()=>{showTopic('성희롱·성폭력 예방 및 대응');ask('어디에 상담하나요?','성희롱·성폭력 예방 및 대응')}],
             ['직장 내 괴롭힘 상담',()=>{showTopic('직장 내 괴롭힘 및 고충상담');ask('어디에 상담하나요?','직장 내 괴롭힘 및 고충상담')}],
             ['노동조합 문의',quickUnion]
-          ]:matches.map(([g,row])=>[row[0]===birthQuestions.birth?'본인 출산':row[0]===birthQuestions.partner?'배우자 출산':g+' · '+row[0],()=>{showTopic(g);ask(row[0],g)}]);
+          ]:matches.map(([g,row])=>[row[0]===birthQuestions.birth?'본인 출산':row[0]===birthQuestions.partner?'배우자 출산':row[0]===careQuestions[0]?'하루 쉬기':row[0]===careQuestions[1]?'근무시간 줄이기':g+' · '+row[0],()=>{showTopic(g);ask(row[0],g)}]);
           suggestAnswers(options);return;
         }
         if(!matches.length){suggestAnswers([]);return}
@@ -428,6 +435,8 @@ body.classic .partners{display:none}
 <label hidden id="monthLabel">산정 대상 기간의 개근 월수<input id="fullMonths" type="number" step="1" min="0" max="12"></label>
 </div><div id="serviceAnswer" aria-live="polite"></div><details id="balanceBox" hidden><summary>내 예상 잔여 연차 계산</summary><p id="balanceBasis"></p><label>현재 사용기간에 쓴 연차 (일)<input type="number" min="0" step="any" id="usedDays" placeholder="예: 4.5"></label><label>인사기록상 해당 기간 부여 일수 (선택)<input type="number" min="0" step="any" id="actualDays" placeholder="실제 부여 일수를 아는 경우"></label><p id="balanceResult" role="status"></p></details><div id="leaveForecast" hidden><h3>향후 3년 휴가 전망</h3><p>현재 산정 기준과 선택한 출근율로 계속 근무하는 경우입니다. 장기재직휴가는 구간이 바뀌는 해에 표시합니다.</p><ol id="forecastRows"></ol></div><details id="leaveTerms" hidden><summary>장기재직휴가 산정 기준</summary><p>구간당 1회 부여하며 1일 단위로 사용합니다. 휴직·정직·직위해제·강등에 따른 미근무 기간은 원칙적으로 제외합니다. 규정상 임신·육아 목적의 1년 이하 휴직, 법적 의무 수행 및 공무상 질병·부상 휴직은 산입합니다.</p></details></section>
 <section id="specialPanel" hidden><label>휴가 사유<select id="leaveReason"><option value="">사유를 선택하세요</option></select></label>
+<label hidden id="birthTypeLabel">출산 유형<select id="birthType"><option value="">출산 유형을 선택하세요</option><option value="single">한 아이 출산</option><option value="multiple">쌍둥이 이상 출산</option><option value="early">미숙아 출산 (한 아이)</option></select></label>
+<label hidden id="birthStageLabel">현재 상황<select id="birthStage"><option value="">출산 전후를 선택하세요</option><option value="before">출산 전</option><option value="after">출산 후</option></select></label>
 <label hidden id="eventLabel"><span></span><input type="date" id="leaveEvent"></label>
 <label hidden id="secondLabel"><span></span><input type="date" id="leaveSecond"></label>
 <div id="specialAnswer" aria-live="polite"></div><details><summary>특별휴가 공통 기준</summary>
@@ -543,7 +552,7 @@ const groups={
  '결혼 · 입양 · 조사':[
  ['본인 결혼','5일'],['자녀 결혼','1일'],['입양특례법에 의한 입양','20일'],['배우자 또는 본인·배우자의 부모 사망','5일'],['본인·배우자의 조부모 또는 외조부모 사망','3일'],['본인·배우자의 형제·자매 사망','3일'],['자녀 또는 자녀의 배우자 사망','3일']],
  '임신 · 출산':[
- ['배우자 출산 · 단태아','20일','partner'],['배우자 출산 · 다태아','25일','partner'],['본인 출산 · 단태아','90일 · 출산 후 45일 이상','birth'],['본인 출산 · 미숙아(단태아)','100일 · 출산 후 45일 이상','birth'],['본인 출산 · 다태아','120일 · 출산 후 60일 이상','birth'],['배우자 임신검진 동행','10일 이내','배우자 임신기간 중 검진 동행 시 사용합니다.']],
+ ['배우자 출산','','partner'],['본인 출산','','birth'],['배우자 임신검진 동행','10일 이내','배우자 임신기간 중 검진 동행 시 사용합니다.']],
  '유산 · 사산':[[15,10],[21,30],[27,60],[28,90]].map(([w,n],i)=>[['본인 · 임신 15주 이내','본인 · 16~21주','본인 · 22~27주','본인 · 28주 이상'][i],n+'일','loss',n]).concat([['배우자 유산·사산','5일 (최초 3일 유급)','partnerLoss']]),
  '난임치료':[['인공수정 등','회당 2일','fertility'],['동결배아 이식','회당 3일','fertility'],['난자 채취 체외수정','회당 4일','retrieval'],['정자 채취','유급 1일','sperm']],
  '가족돌봄':[['휴원·휴교 또는 졸업 후 다음 학교 입학 전 돌봄','연간 10일 이내','care'],['자녀·손자녀의 학교 공식 행사 또는 교사 상담','연간 10일 이내','care'],['미성년 또는 장애인 자녀·손자녀의 병원 진료 동행','연간 10일 이내','care'],['가족의 질병·사고·노령 등으로 돌봄','연간 10일 이내','care']],
@@ -554,13 +563,31 @@ for(const [name,rows] of Object.entries(groups)){const group=document.createElem
 function dateField(id,label){const el=$(id);el.hidden=!label;el.firstElementChild.textContent=label||''}
 function special(){
  const row=reason.value===''?null:choices[Number(reason.value)];
- const [name,amount,mode,n]=row||[];
- const labels={partner:['출산예정일','실제 출산일'],birth:['휴가 시작 예정일'],loss:['유산·사산일'],partnerLoss:['배우자 유산·사산일'],fertility:['시술일'],retrieval:['난자 채취일','시술일'],sperm:['정자 채취일']};
+ let [name,amount,mode,n]=row||[];
+ const childbirth=mode==='partner'||mode==='birth';
+ const type=$('birthType').value, stage=$('birthStage').value;
+ $('birthTypeLabel').hidden=!childbirth;
+ $('birthType').querySelector('[value="early"]').hidden=mode!=='birth';
+ $('birthStageLabel').hidden=mode!=='partner'||!type;
+ if(childbirth&&!type){
+   dateField('eventLabel','');dateField('secondLabel','');
+   $('specialAnswer').textContent='출산 유형을 선택하면 휴가 일수를 확인할 수 있습니다.';return;
+ }
+ if(childbirth){
+   name+=' · '+$('birthType').selectedOptions[0].textContent;
+   amount=mode==='partner'?(type==='multiple'?'25일':'20일'):
+     type==='multiple'?'120일 · 출산 후 60일 이상':type==='early'?'100일 · 출산 후 45일 이상':'90일 · 출산 후 45일 이상';
+ }
+ const labels={partner:stage==='before'?['출산예정일']:stage==='after'?['실제 출산일']:[],birth:['휴가 시작 예정일'],loss:['유산·사산일'],partnerLoss:['배우자 유산·사산일'],fertility:['시술일'],retrieval:['난자 채취일','시술일'],sperm:['정자 채취일']};
  const fields=labels[mode]||[];dateField('eventLabel',fields[0]);dateField('secondLabel',fields[1]);
  const d=event.value?date(event.value):null, e=second.value?date(second.value):null;
  const lines=row?[amount]:['사유를 선택하면 휴가 일수와 사용 조건을 확인할 수 있습니다.'];
  if(row)switch(mode){
- case 'partner':lines.push('출산예정일 50일 전부터 실제 출산일 기준 120일 이내. 3회까지 분할 신청·사용할 수 있습니다.', '시작 가능일 · '+(d?iso(plus(d,-50)):'예정일 입력 시 표시'), '사용기한 · '+(e?iso(plus(e,119))+' (출산일을 첫날로 센 120일째, 최종 마감일은 담당부서 확인)':'실제 출산일 입력 시 표시'));break;
+ case 'partner':
+   if(stage==='before')lines.push(d?'사용 시작 가능일 · '+iso(plus(d,-50)):'출산예정일을 입력하면 50일 전인 사용 시작 가능일이 표시됩니다.');
+   else if(stage==='after')lines.push(d?'예상 사용기한 · '+iso(plus(d,119))+' (출산일을 첫날로 센 120일째, 최종 기한은 담당부서 확인)':'실제 출산일을 입력하면 예상 사용기한이 표시됩니다.');
+   else lines.push('현재 상황에서 출산 전 또는 출산 후를 선택하세요.');
+   lines.push('최대 3회 분할 신청·사용할 수 있습니다.');break;
  case 'birth':lines.push('시작일부터 연속 사용 시 '+(d?iso(d)+' ~ '+iso(plus(d,parseInt(amount)-1)):'시작일을 입력하면 종료 예정일을 표시합니다.')+' · 실제 출산일에 따라 산후 확보 기간을 확인하세요.');break;
  case 'loss':lines.push('유산·사산한 날부터 '+n+'일까지'+(d?' · '+iso(d)+' ~ '+iso(plus(d,n-1)):''),'모자보건법 제14조제1항에 해당하지 않는 인공임신중절은 적용 제외입니다.');break;
  case 'partnerLoss':lines.push('유산·사산일부터 20일 이내 청구'+(d?' · '+iso(d)+'부터 '+iso(plus(d,19))+'이 20일째입니다.':'')+' 청구기한과 실제 휴가 일정은 구분해 확인하세요. 모자보건법 제14조제1항에 해당하지 않는 인공임신중절은 적용 제외입니다.');break;
@@ -588,8 +615,10 @@ window.openLeaveCalculator=(preset='')=>{
 $('openLeave').onclick=()=>window.openLeaveCalculator();
 $('closeLeave').onclick=()=>dialog.close();
 for(const field of [$('actualDays'),$('usedDays')])field.oninput=()=>{if(hire.value&&hire.validity.valid){const h=date(hire.value);renderBalance(h,yearsAt(h,today))}};
-dialog.addEventListener('close',()=>{for(const field of [hire,event,second,$('fullMonths'),$('actualDays'),$('usedDays'),reason])field.value='';$('attendance').selectedIndex=0;service();special()});
-reason.onchange=()=>{event.value='';second.value='';special()};
+dialog.addEventListener('close',()=>{for(const field of [hire,event,second,$('fullMonths'),$('actualDays'),$('usedDays'),reason,$('birthType'),$('birthStage')])field.value='';$('attendance').selectedIndex=0;service();special()});
+reason.onchange=()=>{$('birthType').value='';$('birthStage').value='';event.value='';second.value='';special()};
+$('birthType').onchange=()=>{$('birthStage').value='';event.value='';second.value='';special()};
+$('birthStage').onchange=()=>{event.value='';special()};
 for(const field of [hire,$('attendance'),$('fullMonths')])field.oninput=service;
 event.oninput=second.oninput=special;
 })();
