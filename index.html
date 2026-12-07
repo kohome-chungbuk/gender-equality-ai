@@ -233,6 +233,8 @@ body.classic .partners{display:none}
           document.querySelector('[data-member-tool="compare"]').click();
           const pick=document.getElementById('compareKind');pick.selectedIndex=1;pick.dispatchEvent(new Event('change'));
         };
+      }else if(question===birthQuestions.partner||question===birthQuestions.birth){
+        label='내 사용 가능 기간 계산';open=()=>window.openLeaveCalculator(question===birthQuestions.partner?'partner':'birth');
       }else if(/휴가|일·가정 양립 제도/.test(question)||(regulation&&/임신·출산|가족돌봄/.test(question))){
         label='휴가 일수 계산기';open=()=>document.getElementById('openLeave').click();
       }else if(topic==='직장 내 괴롭힘 및 고충상담'||question.includes('개선 의견')||(regulation&&question.includes('괴롭힘'))){
@@ -283,6 +285,18 @@ body.classic .partners{display:none}
       }
       item.append(actions);showReply(item);
     }
+    const birthTopic='임신·출산·육아 관련 제도';
+    const birthQuestions={birth:'출산전후휴가는 며칠인가요?',partner:'배우자 출산휴가는 며칠인가요?'};
+    function everydayLeaveQuestions(query){
+      if(/(?:아이|자녀|애)(?:가|는|를)?(?:너무|많이|갑자기)?(?:아파|아프|아픈|다쳐|다쳤|입원)/.test(query))
+        return ['가족돌봄휴가·근로시간 단축은?'];
+      if(!/출산|아이를?낳|아기를?낳/.test(query))return [];
+      if(/육아휴직|근로시간단축|유산|사산|상담|신고/.test(query))return [];
+      if(/(?:배우자|아내|와이프|부인)(?:의|가|는|이)?(?:곧|다음달|이번달|최근에)?(?:출산|아이를?낳|아기를?낳)/.test(query))return [birthQuestions.partner];
+      if(/(?:제가|내가|본인|저는|제가직접).*(?:출산|아이를?낳|아기를?낳)|출산전후휴가/.test(query))return [birthQuestions.birth];
+      if(/휴가|쉬|쉴|며칠/.test(query))return [birthQuestions.birth,birthQuestions.partner];
+      return [];
+    }
     function answer(text,topicHint=''){
       const norm=value=>value.toLowerCase().replace(/[\s?·.!]/g,'');
       const query=norm(text), specialReply=specialAnswers[text];
@@ -294,7 +308,10 @@ body.classic .partners{display:none}
         }
         const general=/^(어디에?상담|상담(은|을)?어디|상담문의|상담받고싶|상담하고싶|상담$)/.test(query);
         if(!matches.length&&!general){
+          const leaveQuestions=everydayLeaveQuestions(query);
+          for(const title of leaveQuestions)matches.push([birthTopic,menu[birthTopic].find(row=>row[0]===title)]);
           for(const [words,group,title] of keywordLinks){
+            if(leaveQuestions.length&&Object.values(birthQuestions).includes(title))continue;
             const subject = title==='출산전후휴가는 며칠인가요?' ? query.replace(/배우자(?:의)?출산(?:전후)?휴가/g,'') : query;
             if(words.some(word=>subject.includes(norm(word)))){
               const row=menu[group].find(x=>x[0]===title);
@@ -307,7 +324,7 @@ body.classic .partners{display:none}
             ['성희롱·성폭력 상담',()=>{showTopic('성희롱·성폭력 예방 및 대응');ask('어디에 상담하나요?','성희롱·성폭력 예방 및 대응')}],
             ['직장 내 괴롭힘 상담',()=>{showTopic('직장 내 괴롭힘 및 고충상담');ask('어디에 상담하나요?','직장 내 괴롭힘 및 고충상담')}],
             ['노동조합 문의',quickUnion]
-          ]:matches.map(([g,row])=>[g+' · '+row[0],()=>{showTopic(g);ask(row[0],g)}]);
+          ]:matches.map(([g,row])=>[row[0]===birthQuestions.birth?'본인 출산':row[0]===birthQuestions.partner?'배우자 출산':g+' · '+row[0],()=>{showTopic(g);ask(row[0],g)}]);
           suggestAnswers(options);return;
         }
         if(!matches.length){suggestAnswers([]);return}
@@ -559,7 +576,16 @@ function special(){
  if(['fertility','retrieval','sperm'].includes(mode)&&d&&iso(d)<'2026-11-27')lines.push('2026.11.27. 전 시술은 종전 기준 확인이 필요합니다.');
  if(row)$('specialAnswer').replaceChildren(resultCard('occasion',name,...lines));else $('specialAnswer').textContent=lines[0];
 }
-$('openLeave').onclick=()=>{selectPanel(false);dialog.querySelectorAll('details').forEach(item=>item.open=false);service();special();dialog.showModal()};
+window.openLeaveCalculator=(preset='')=>{
+ selectPanel(Boolean(preset));
+ dialog.querySelectorAll('details').forEach(item=>item.open=false);
+ if(preset&&(reason.value===''||choices[Number(reason.value)]?.[2]!==preset)){
+   reason.value=String(choices.findIndex(row=>row[2]===preset));reason.dispatchEvent(new Event('change'));
+ }
+ service();special();dialog.showModal();
+ if(preset)reason.focus();
+};
+$('openLeave').onclick=()=>window.openLeaveCalculator();
 $('closeLeave').onclick=()=>dialog.close();
 for(const field of [$('actualDays'),$('usedDays')])field.oninput=()=>{if(hire.value&&hire.validity.valid){const h=date(hire.value);renderBalance(h,yearsAt(h,today))}};
 dialog.addEventListener('close',()=>{for(const field of [hire,event,second,$('fullMonths'),$('actualDays'),$('usedDays'),reason])field.value='';$('attendance').selectedIndex=0;service();special()});
@@ -579,7 +605,7 @@ event.oninput=second.oninput=special;
 @media(max-width:480px){#memberTools .tool-body{padding:13px}#memberTools td,#memberTools th{font-size:14px;padding:7px 5px}.member-links button{font-size:14px}}
 </style>
 <dialog id="memberTools" aria-labelledby="toolsHeading"><header><h2 id="toolsHeading"></h2><button class="modal-close" type="button" aria-label="닫기" id="toolsClose">×</button></header><div class="tool-body">
-<section id="prepPanel"><label>상담하고 싶은 상황<select id="prepKind"></select></label><p>해당하는 항목만 체크하세요. 이름이나 사건 내용을 입력할 필요는 없습니다. 창을 닫으면 체크가 해제됩니다.</p><div id="prepList"></div><p id="prepCount" aria-live="polite"></p><button type="button" class="tool-go" id="prepContact"></button></section>
+<section id="prepPanel"><label>상담하고 싶은 상황<select id="prepKind"></select></label><p>해당하는 항목만 체크하세요. 이름이나 사건 내용을 입력할 필요는 없습니다. 창을 닫으면 체크가 해제됩니다.</p><div id="prepList"></div><p id="prepCount" aria-live="polite"></p><div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="tool-go" id="prepContact">충북지사 고충상담원 확인</button><button type="button" class="tool-go" id="prepUnion">노동조합 문의 안내</button></div></section>
 <section id="comparePanel"><label>비교할 제도<select id="compareKind"><option>가족돌봄휴가 · 가족돌봄휴직</option><option>육아휴직 · 육아기 근로시간 단축</option></select></label><table id="compareTable" aria-label="제도별 비교"></table><p id="compareSource"></p></section></div></dialog>
 <script>
 (()=>{
@@ -609,7 +635,7 @@ function renderPrep(){
  const idx=el('prepKind').selectedIndex, list=el('prepList');list.replaceChildren();
  const count=()=>el('prepCount').textContent='준비한 항목 '+list.querySelectorAll(':checked').length+' / '+prep[idx][1].length;
  prep[idx][1].forEach((text,i)=>{const label=document.createElement('label'),input=document.createElement('input'),key=idx+'-'+i;label.className='check-row';input.type='checkbox';input.checked=checked.has(key);input.onchange=()=>{if(input.checked)checked.add(key);else checked.delete(key);count()};label.append(input,document.createTextNode(text));list.append(label)});count();
- el('prepContact').textContent=idx===2?'충북지사 고충상담원 확인':'노동조합 문의 안내';
+
 }
 function renderCompare(){
  const data=comparisons[el('compareKind').selectedIndex],table=el('compareTable');table.replaceChildren();
@@ -619,7 +645,8 @@ function renderCompare(){
 }
 for(const button of document.querySelectorAll('[data-member-tool]'))button.onclick=()=>{const isPrep=button.dataset.memberTool==='prep';el('toolsHeading').textContent=button.textContent;el('prepPanel').hidden=!isPrep;el('comparePanel').hidden=isPrep;el('prepKind').selectedIndex=el('compareKind').selectedIndex=0;checked.clear();if(isPrep)renderPrep();else renderCompare();dialog.showModal()};
 el('toolsClose').onclick=()=>dialog.close();el('prepKind').onchange=renderPrep;el('compareKind').onchange=renderCompare;
-el('prepContact').onclick=()=>{const contact=el('prepKind').selectedIndex===2;dialog.close();if(contact)quickContact();else quickUnion()};
+el('prepContact').onclick=()=>{dialog.close();quickContact()};
+el('prepUnion').onclick=()=>{dialog.close();quickUnion()};
 dialog.addEventListener('close',()=>{checked.clear();el('prepList').replaceChildren()});
 })();
 </script>
