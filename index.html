@@ -117,7 +117,7 @@ body.classic .partners{display:none}
       <div class="navlinks" aria-label="주요 안내"><button type="button" onclick="openModal('committee')">위원회 소개</button><button type="button" onclick="openModal('consulting')">상담 안내</button><button type="button" onclick="openModal('rights')">권리 자료</button></div>
       <span><a class="gpt-link" href="https://chatgpt.com/g/g-6a7a6e0ad58481919551eaed63379e86-yangseongpyeongdeung-aiege-muleoboseyo" target="_blank" rel="noopener">기존 GPT ↗</a><button class="nav-cta" onclick="focusChat()">온라인 안내 시작</button></span>
     </nav>
-    <main><section class="hero"><button type="button" class="poster-band" onclick="openModal('committee')" aria-label="위원회 소개와 전체 포스터 보기"><svg class="poster-scene" viewBox="0 208 452 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="assets/gender-equality-committee-poster.jpg" width="452" height="640"/></svg></button><span class="eyebrow">조합원을 위한 24시간 권리 안내</span><h1>함께 만드는<br><span class="brush">행복한 일터</span></h1><p class="lead">직장 내 성차별과 성희롱, 임신·출산·돌봄에 필요한 제도와 상담 절차를 안내합니다.</p><div class="help-actions"><button class="primary" onclick="openMenuModal()">안내 메뉴 보기</button><button id="openLeave" type="button" aria-haspopup="dialog" aria-controls="leaveDialog">휴가 일수 계산기</button></div><div class="trust"><span><b>✓</b>로그인 없이 이용</span><span><b>✓</b>입력 내용 전송·저장 안 함</span></div><button class="principle" onclick="openModal('principles')">안내 원칙 보기</button></section><div class="member-links left-tools" role="group" aria-label="상담 준비와 제도 비교"><button type="button" data-member-tool="prep" aria-haspopup="dialog">내가 상담 전에 챙길 내용</button><button type="button" data-member-tool="compare" aria-haspopup="dialog">제도 비교하기</button></div><section class="chat-wrap" id="chat" aria-label="주택관리공단 노동조합 양성평등위원회 충북지부 온라인 안내">
+    <main><section class="hero"><button type="button" class="poster-band" onclick="openModal('committee')" aria-label="위원회 소개와 전체 포스터 보기"><svg class="poster-scene" viewBox="0 208 452 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><image href="assets/gender-equality-committee-poster.jpg" width="452" height="640"/></svg></button><span class="eyebrow">조합원을 위한 24시간 권리 안내</span><h1>함께 만드는<br><span class="brush">행복한 일터</span></h1><p class="lead">직장 내 성차별과 성희롱, 임신·출산·돌봄에 필요한 제도와 상담 절차를 안내합니다.</p><div class="help-actions"><button class="primary" onclick="openMenuModal()">안내 메뉴 보기</button><button id="openLeave" type="button" aria-haspopup="dialog" aria-controls="leaveDialog">휴가 일수 계산기</button><button type="button" class="extra-tool" id="openBenefit" aria-haspopup="dialog" aria-controls="benefitDialog">경조사 지원금 계산기</button><button type="button" class="extra-tool" id="openIdea" aria-haspopup="dialog" aria-controls="ideaDialog">익명 제도개선 건의함</button></div><div class="trust"><span><b>✓</b>로그인 없이 이용</span><span><b>✓</b>채팅 내용 전송·저장 안 함</span></div><button class="principle" onclick="openModal('principles')">안내 원칙 보기</button></section><div class="member-links left-tools" role="group" aria-label="상담 준비와 제도 비교"><button type="button" data-member-tool="prep" aria-haspopup="dialog">내가 상담 전에 챙길 내용</button><button type="button" data-member-tool="compare" aria-haspopup="dialog">제도 비교하기</button></div><section class="chat-wrap" id="chat" aria-label="주택관리공단 노동조합 양성평등위원회 충북지부 온라인 안내">
         
         <div class="chat">
           <div class="chat-head"><div class="avatar"><img src="union-symbol.png" alt="주택관리공단 노동조합 심볼"></div><div class="who"><b>조합원 권리 안내</b><small>주택관리공단 노동조합 양성평등위원회 충북지부</small></div><button id="clearConversation" type="button" onclick="clearConversation()">대화 지우기</button></div>
@@ -131,9 +131,9 @@ body.classic .partners{display:none}
         </div>
         </section><aside class="support"><h2>상담·문의</h2><div class="quick-actions" aria-label="상담 바로가기"><button onclick="quickContact()">고충상담원 확인</button><button onclick="quickUnion()">노동조합 문의 안내</button></div>
         <aside class="partners rail-right" aria-label="상담·신청 바로가기"><h2>상담·신청 바로가기</h2><a target="_blank" rel="noopener noreferrer" aria-label="고용노동부 고용·노동 상담 (새 창)" href="https://1350.moel.go.kr/home/hp/main/main.do"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v11H5zM9 7V5h6v2M5 11c4 2 10 2 14 0"/></svg></span><span><b>고용노동부</b><small>고용·노동 상담</small></span><span class="external" aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" aria-label="국가인권위원회 차별·인권침해 상담 (새 창)" href="https://case.humanrights.go.kr/"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v16M7 20h10M4 8l16-2M6 8l-3 6h6zm12-1-3 6h6z"/></svg></span><span><b>국가인권위원회</b><small>차별·인권침해 상담</small></span><span class="external" aria-hidden="true">↗</span></a><a target="_blank" rel="noopener noreferrer" aria-label="여성긴급전화 1366 여성폭력 사이버 상담 (새 창)" href="https://women1366.kr/"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v-1a8 8 0 0 1 16 0v5c0 3-2 4-5 4M4 11h3v6H4zm13 0h3v6h-3z"/></svg></span><span><b>여성긴급전화 1366</b><small>여성폭력 사이버 상담</small></span><span class="external" aria-hidden="true">↗</span></a><a href="https://www.klac.or.kr/" target="_blank" rel="noopener noreferrer" aria-label="대한법률구조공단 법률상담·예약 (새 창)"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7l1 2 1-2h7v13h-7l-1 2-1-2H4zM12 7v12"/></svg></span><span><b>대한법률구조공단</b><small>법률상담·예약</small></span><span class="external" aria-hidden="true">↗</span></a><a href="https://cbwhc.or.kr/community/자주묻는질문/" target="_blank" rel="noopener noreferrer" aria-label="충북근로자건강센터 직무스트레스 상담 (새 창)"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2-5 4 10 2-5h6"/></svg></span><span><b>충북근로자건강센터</b><small>직무스트레스 상담</small></span><span class="external" aria-hidden="true">↗</span></a><a href="https://nlrc.go.kr/nlrc/chungbuk/main.do" target="_blank" rel="noopener noreferrer" aria-label="충북지방노동위원회 고용상 성차별 시정신청 (새 창)"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-6 9 6H3zm2 11h14M7 11v6m5-6v6m5-6v6"/></svg></span><span><b>충북지방노동위원회</b><small>고용상 성차별 시정신청</small></span><span class="external" aria-hidden="true">↗</span></a><a href="https://www.work24.go.kr/cm/c/f/1100/selecSystInfo.do?systId=SI00000402" target="_blank" rel="noopener noreferrer" aria-label="고용24 출산·육아 급여 및 신청 안내 (새 창)"><span class="symbol"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h12l2 2v16H5zM8 9h8m-8 4h6m-6 4h4"/></svg></span><span><b>고용24</b><small>출산·육아 급여 및 신청 안내</small></span><span class="external" aria-hidden="true">↗</span></a></aside>
-<div class="notice"><span class="lock">🔒</span><span><b>개인정보를 입력하지 마세요</b>입력 내용은 서버로 전송하거나 저장하지 않으며, 브라우저를 닫으면 사라집니다. 이 화면은 정보 안내용으로 정식 신고 접수창구나 법률 자문을 대신하지 않습니다. 제도 신청·상담·신고 전 최신 공단 규정과 담당자 안내를 확인해 주세요.</span></div>
+<div class="notice"><span class="lock">🔒</span><span><b>개인정보를 입력하지 마세요</b>채팅 내용은 서버로 전송하거나 저장하지 않으며, 브라우저를 닫으면 사라집니다. 이 화면은 정보 안내용으로 정식 신고 접수창구나 법률 자문을 대신하지 않습니다. 제도 신청·상담·신고 전 최신 공단 규정과 담당자 안내를 확인해 주세요.</span></div>
       </aside></main>
-    <footer class="site-foot"><strong>최종 업데이트: 2026년 12월 4일</strong><span>콘텐츠 관리자: 주택관리공단 노동조합 충북지부장 유미르</span></footer>
+    <footer class="site-foot"><strong>최종 업데이트: 2026년 12월 14일</strong><span>콘텐츠 관리자: 주택관리공단 노동조합 충북지부장 유미르</span></footer>
   </div>
   <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModal(event)">
     <div class="modal-card" tabindex="-1">
@@ -157,7 +157,8 @@ body.classic .partners{display:none}
         ['노동조합에서 양성평등 활동을 하는 이유는?','양성평등은 성별만의 문제가 아니라 모든 조합원의 근무환경과 노동조건에 연결되기 때문입니다. 일과 삶의 균형, 기본적인 근무여건, 차별 없는 제도 활용 등을 개선하는 것이 목적입니다.','양성평등 AI 세부메뉴 고정답변 35선 2'],
         ['활동은 어떻게 진행되나요?','지부별 주제를 발굴하고 홍보자료를 제작·공유한 뒤 캠페인 등 개선활동을 추진합니다. 이후 만족도와 개선 체감도를 확인해 다음 계획에 반영하도록 계획되어 있습니다.','2026년 양성평등위원회 발대식 및 제1차 회의 자료'],
         ['각 지부에서도 활동하나요?','네. 각 지부가 휴식·연차·조직문화·제도 분야에서 주제를 발굴하고 지부 특성에 맞는 홍보와 활동을 추진하도록 계획되어 있습니다.','2026년 양성평등위원회 발대식 및 제1차 회의 자료'],
-        ['개선 의견을 제안할 수 있나요?','네. 휴식, 연차, 회의·회식문화, 정시퇴근, 직원 간 존중, 육아휴직·가족돌봄 등 실제 근무하면서 불편하거나 개선이 필요하다고 느끼는 조직문화와 제도에 관한 의견을 제안할 수 있습니다. 제안하실 내용은 충북지부 유미르 지부장(5125), 양성평등위원회 김민 위원(5192)에게 말씀해 주세요.','양성평등 AI 세부메뉴 고정답변 35선 2'],
+        ['경조사 지원금은 얼마인가요?','상조회 회원의 결혼이나 가족의 장례 등 사유에 따라 지원 금액과 지급품이 다릅니다. 아래 계산기에서 해당 사유를 선택해 금액과 서류를 확인하세요. 상조금은 사유 발생일부터 15일 이내에 청구하세요.','주택관리공단 상조회 상조금품 신청 관련 안내(2026. 1. 26.)'],
+        ['개선 의견을 제안할 수 있나요?','익명 제도개선 건의함에서 이름이나 사번 없이 의견을 보낼 수 있습니다. 휴식, 연차, 회의·회식문화, 정시퇴근, 직원 간 존중, 육아휴직·가족돌봄 등 실제 근무하면서 불편하거나 개선이 필요하다고 느끼는 조직문화와 제도에 관한 의견을 제안할 수 있습니다. 직접 문의하려면 충북지부 유미르 지부장(5125), 양성평등위원회 김민 위원(5192)에게 말씀해 주세요.','양성평등 AI 세부메뉴 고정답변 35선 2'],
         ['어떤 변화를 기대하나요?','조합원의 체감도와 만족도 향상, 건강한 조직문화 정착, 일·가정 양립 환경 개선과 삶의 질 향상 등을 기대하고 있습니다.','양성평등 AI 세부메뉴 고정답변 35선']],
       '성희롱·성폭력 예방 및 대응':[
         ['직장 내 성희롱은 어떻게 판단하나요?','행위자의 의도만으로 판단하지 않습니다. 당사자의 관계, 업무 관련성, 성적 언동의 내용과 경위, 상대방이 느낀 성적 굴욕감·혐오감 등 구체적인 상황을 종합적으로 살펴봐야 합니다.','성희롱·성폭력 예방지침'],
@@ -228,7 +229,11 @@ body.classic .partners{display:none}
     function appendReplyAction(item,topic,question){
       const regulation=topic==='관련 법령·공단 규정';
       let label,open;
-      if(topic==='성희롱·성폭력 예방 및 대응'||(regulation&&question.includes('성희롱'))){
+      if(question==='경조사 지원금은 얼마인가요?'){
+        label='경조사 지원금 계산기';open=()=>document.getElementById('openBenefit').click();
+      }else if(question==='개선 의견을 제안할 수 있나요?'){
+        label='익명 제도개선 건의함';open=()=>document.getElementById('openIdea').click();
+      }else if(topic==='성희롱·성폭력 예방 및 대응'||(regulation&&question.includes('성희롱'))){
         label='충북지사 고충상담원 확인';open=quickContact;
       }else if(question==='육아휴직은 누가 얼마나 쓸 수 있나요?'||question==='육아기 근로시간 단축은?'){
         label='육아휴직과 근로시간 단축 비교';open=()=>{
@@ -239,7 +244,7 @@ body.classic .partners{display:none}
         label='내 사용 가능 기간 계산';open=()=>window.openLeaveCalculator(question===birthQuestions.partner?'partner':'birth');
       }else if(/휴가|일·가정 양립 제도/.test(question)||(regulation&&/임신·출산|가족돌봄/.test(question))){
         label='휴가 일수 계산기';open=()=>document.getElementById('openLeave').click();
-      }else if(topic==='직장 내 괴롭힘 및 고충상담'||question.includes('개선 의견')||(regulation&&question.includes('괴롭힘'))){
+      }else if(topic==='직장 내 괴롭힘 및 고충상담'||(regulation&&question.includes('괴롭힘'))){
         label='노동조합 문의 안내';open=quickUnion;
       }
       if(!open)return;
@@ -255,6 +260,8 @@ body.classic .partners{display:none}
       }
     }
     const keywordLinks=[
+      [['경조사','경조금','상조금','상조회','부친상','모친상','부모상','조부상','조모상','결혼축하','본인결혼','자녀결혼','상조용품','축하금','조위금','근조화환','결혼지원금','장례지원금','유족위로금'],'노동조합과 양성평등 활동','경조사 지원금은 얼마인가요?'],
+      [['건의','익명제안','제도개선','개선의견','의견제안'],'노동조합과 양성평등 활동','개선 의견을 제안할 수 있나요?'],
       [['성희롱','성폭력','성적 농담','신체접촉'],'성희롱·성폭력 예방 및 대응','직장 내 성희롱은 어떻게 판단하나요?'],
       [['괴롭힘','폭언','욕설','따돌림','업무배제','심부름'],'직장 내 괴롭힘 및 고충상담','직장 내 괴롭힘이란?'],
       [['상담원','상담 어디','신고 어디','고충상담'],'성희롱·성폭력 예방 및 대응','어디에 상담하나요?'],
@@ -269,7 +276,7 @@ body.classic .partners{display:none}
       [['퇴근 후','퇴근후'],'일·가정 양립 및 조직문화','퇴근 후 업무지시는?']
     ];
     const specialAnswers={
-      '상담 내용은 어떻게 보호되나요?':'이 화면에 입력한 내용은 서버로 전송하거나 저장하지 않으며, 브라우저를 닫으면 사라집니다. 이름·연락처 등 개인정보는 입력하지 마세요. 이 도구는 정보 안내용이며 정식 상담·신고 접수 또는 법률 자문을 대신하지 않습니다.'
+      '상담 내용은 어떻게 보호되나요?':'채팅과 계산기 입력 내용은 서버로 전송하거나 저장하지 않으며, 브라우저를 닫으면 사라집니다. 이름·연락처 등 개인정보는 입력하지 마세요. 이 도구는 정보 안내용이며 정식 상담·신고 접수 또는 법률 자문을 대신하지 않습니다.'
     };
     let lastDetailGuideTopic='';
     const welcomeMessages=document.getElementById('messages').cloneNode(true);
@@ -341,13 +348,13 @@ body.classic .partners{display:none}
       if(found){
         const changed=lastDetailGuideTopic!==topic;lastDetailGuideTopic=topic;
         appendReplyAction(item,topic,found[0]);
-        if(changed&&detailGuide[topic])appendGuide(item,topic);
+        if(changed&&detailGuide[topic]&&!/^(경조사 지원금|개선 의견)/.test(found[0]))appendGuide(item,topic);
       }
       showReply(item);
     }    function ask(text,topicHint=''){add(text,'user');answer(text,topicHint)}
     function send(e){e.preventDefault();const i=document.getElementById('input');const v=i.value.trim();if(!v)return;ask(v);i.value=''}
     const popupInfo={
-      principles:{title:'안내 원칙',body:'• 이 화면에 입력한 내용은 서버로 전송하거나 저장하지 않습니다.\n• 브라우저를 닫으면 화면의 대화 내용은 사라집니다.\n• 이름·연락처 등 개인정보는 입력하지 마세요.\n• 답변은 제공된 자료를 바탕으로 한 정보 안내입니다.\n• 구체적인 사건의 판단은 사실관계와 공식 절차를 통해 이루어집니다.',note:'이 사이트는 정식 상담·신고 접수창구 또는 법률 자문을 대신하지 않습니다. 제도 신청·상담·신고 전 최신 규정과 담당자 안내를 확인해 주세요.'},
+      principles:{title:'안내 원칙',body:'• 채팅과 계산기 입력 내용은 서버로 전송하거나 저장하지 않습니다.\n• 건의함에서 제출한 내용과 제출 시각은 별도 Google 설문지에 저장됩니다.\n• 브라우저를 닫으면 화면의 대화 내용은 사라집니다.\n• 이름·연락처 등 개인정보는 입력하지 마세요.\n• 답변은 제공된 자료를 바탕으로 한 정보 안내입니다.\n• 구체적인 사건의 판단은 사실관계와 공식 절차를 통해 이루어집니다.',note:'이 사이트는 정식 상담·신고 접수창구 또는 법률 자문을 대신하지 않습니다. 제도 신청·상담·신고 전 최신 규정과 담당자 안내를 확인해 주세요.'},
       committee:{title:'위원회 소개',image:'assets/gender-equality-committee-poster.jpg',imageAlt:'주택관리공단 노동조합 양성평등위원회 소개 포스터',body:'주택관리공단 노동조합 양성평등위원회는 모든 조합원이 존중받고 차별 없이 일할 수 있는 근무환경을 만드는 것을 목표로 활동합니다.\n\n주요 활동\n• 일·가정 양립과 근무여건 개선\n• 존중과 배려의 조직문화 조성\n• 육아휴직·가족돌봄제도 활용 지원\n• 조합원의 의견을 모아 개선과제 제안\n\n2026년 운영자료 기준 본사와 전국 각 지부를 대표하는 위원 등 총 14명으로 구성되어 있으며, 충북지부 양성평등위원은 김민 위원입니다.',note:'양성평등은 특정 성별만을 위한 것이 아니라 모든 조합원이 차별 없이 일하기 위한 기본적인 권리입니다.'},
       consulting:{title:'상담 안내',body:'다음과 같은 문제의 절차와 지원 정보를 확인할 수 있습니다.\n\n• 직장 내 성희롱·성폭력\n• 직장 내 괴롭힘, 욕설·폭언, 따돌림\n• 임신·출산·육아와 가족돌봄 제도\n• 휴게시간, 퇴근 후 지시, 회식 강요 등 조직문화\n\n상담 전에는 발생 시기·장소·내용을 정리하고 관련 자료의 원본을 보존해 주세요. 필요한 경우 행위자와의 분리, 근무장소 변경, 배치전환, 접촉 제한, 유급휴가 등의 보호조치를 요청할 수 있습니다. 구체적인 담당자는 상담창 아래의 ‘고충상담원 확인’에서 확인해 주세요.',note:'이 사이트는 정보 안내용이며 정식 상담·신고 접수창구가 아닙니다. 긴급한 보호가 필요하면 고충상담원 또는 노동조합에 직접 알려 주세요.'},
       rights:{title:'권리 자료',body:'사이트의 ‘관련 법령·공단 규정’ 메뉴에서 다음 자료의 주요 내용을 확인할 수 있습니다.\n\n• 성희롱·성폭력 예방지침\n• 직장 내 괴롭힘 예방·대응지침\n• 임신·출산·육아 관련 취업규칙\n• 가족돌봄 관련 공단 제도\n• 익명신고 및 신고자 보호 관련 제도\n\n아래 온라인 안내 화면에서 ‘관련 법령·공단 규정’을 선택한 뒤 확인하려는 자료를 누르면 상세 내용이 표시됩니다.',note:'법령과 공단 규정은 개정될 수 있으므로 제도 신청·상담·신고 전 최신 규정과 담당부서 안내를 다시 확인해 주세요.'},
@@ -360,7 +367,16 @@ body.classic .partners{display:none}
     function selectMenuTopic(name){closeModal();showTopic(name);setTimeout(()=>document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'}),80)}
     function closeModal(event){const modal=document.getElementById('infoModal');if(event&&event.target!==modal)return;modal.classList.remove('open');document.body.style.overflow=''}
     function quickContact(){openModal('contact')}
-    function quickUnion(){openModal('union')}
+    function quickUnion(){
+      openModal('union');
+      const actions=document.getElementById('modalActions');
+      const idea=document.createElement('button');
+      idea.type='button';
+      idea.textContent='익명 제도개선 건의함';
+      idea.onclick=()=>{closeModal();document.getElementById('openIdea').click()};
+      actions.append(idea);
+      actions.classList.add('show');
+    }
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});
     function showTopic(name){document.querySelectorAll('.topic').forEach(b=>b.classList.toggle('active',b.textContent===name));const c=document.getElementById('chips');c.innerHTML='';menu[name].forEach(q=>{const b=document.createElement('button');b.className='chip';b.textContent=q[0];b.onclick=()=>ask(q[0],name);c.appendChild(b)})}
     function openTopic(name){showTopic(name);setTimeout(()=>document.getElementById('chat').scrollIntoView({behavior:'smooth',block:'center'}),20)}
@@ -708,6 +724,203 @@ body.classic{--accent:#087353;--ink:#193d34;--line:#cedfd6;--paper:#fbfcf8;--tin
  apply(theme);
  for(const button of buttons)button.onclick=()=>{const selected=button.dataset.appearance;apply(selected);try{localStorage.setItem('committee-appearance',selected)}catch{}};
 })();
-</script></body>
+</script>
+<style>
+.studio .hero .help-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.studio .hero .help-actions button{grid-column:auto;min-width:0;padding:10px 4px;font:700 .94rem/1.45 "Malgun Gothic",sans-serif;word-break:keep-all}
+.studio .hero .help-actions .extra-tool{color:var(--accent);border:1px solid var(--line);background:var(--paper)}
+.studio .hero .help-actions .extra-tool:hover{background:var(--tint);border-color:currentColor}
+@media(max-width:390px){.studio .hero .help-actions button{font-size:.86rem}}
+body:has(.member-dialog[open]){overflow:hidden}
+.member-dialog{padding:0;border:0;border-radius:19px;color:var(--ink);background:var(--paper);width:min(94vw,590px);max-height:90dvh;margin:auto;box-shadow:0 24px 80px #20170640;overscroll-behavior:contain;font:1rem/1.65 "Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+.member-dialog::backdrop{background:#18221f99}
+.member-dialog [hidden]{display:none!important}
+.member-dialog header{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--accent);color:white;padding:13px 20px;z-index:2}
+.member-dialog h2{margin:0;font:700 1.26rem/1.4 "Malgun Gothic",sans-serif}
+.member-dialog header button{color:white;background:#ffffff17;border:1px solid #ffffff77;border-radius:50%;width:36px;height:36px;cursor:pointer;font:22px/1 sans-serif}
+.member-dialog section{padding:18px 21px 22px}
+.member-dialog p{margin:0 0 12px}
+.member-dialog .fine{font-size:.875rem;color:var(--ink);line-height:1.6}
+.member-dialog label{display:block;font-weight:bold;font-size:.925rem}
+.member-dialog select,.member-dialog input{display:block;box-sizing:border-box;width:100%;min-width:0;min-height:46px;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:white;font:400 1rem/1.4 "Malgun Gothic",sans-serif;color:var(--ink);margin:5px 0 12px}
+.member-dialog .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.member-dialog a{color:var(--accent);text-underline-offset:3px;font-weight:bold}
+.member-dialog .go{display:block;padding:12px 8px;text-decoration:none;text-align:center;border-radius:10px;background:var(--accent);color:white}
+.member-dialog .summary{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.member-dialog .figure{display:block;color:var(--accent);font-weight:bold;font-size:1.5rem;line-height:1.45;margin:3px 0}
+.member-dialog .summary p:last-child{margin:0}
+.member-dialog details{padding:10px 0;border-top:1px solid var(--line)}
+.member-dialog summary{font-weight:bold;color:var(--accent);cursor:pointer}
+.member-dialog ul{padding-left:20px;margin:8px 0}
+.member-dialog li{margin-bottom:7px}
+.member-dialog .callout{padding:12px 14px;border-radius:10px;background:var(--tint);font-size:.93rem}
+@media(max-width:500px){.member-dialog section{padding:15px}.member-dialog .pair{grid-template-columns:1fr;gap:0}.member-dialog header{padding:10px 15px}}
+</style>
+<dialog class="member-dialog" id="benefitDialog" aria-labelledby="benefitTitle">
+  <header><h2 id="benefitTitle">경조사 지원금 계산기</h2><button type="button" aria-label="계산기 닫기">×</button></header>
+  <section>
+    <p class="fine">주택관리공단 상조회 회원 기준입니다. 노동조합의 별도 지원금은 합산하지 않습니다.</p>
+    <form id="benefitForm" autocomplete="off">
+      <label>경조사 사유<select id="benefitReason"><option value="">사유를 선택하세요</option></select></label>
+      <div id="benefitOptions" hidden>
+        <div class="pair">
+          <label>사유 발생일 (선택)<input id="benefitDay" type="date" min="1900-01-01" max="9998-12-31"></label>
+          <label>신청일 (선택)<input id="benefitClaim" type="date" min="1900-01-01" max="9998-12-31"></label>
+        </div>
+        <div class="pair">
+          <label id="wreathField">근조화환<select id="wreathChoice"><option value="">선택 전</option><option value="yes">신청</option><option value="no">미신청</option></select></label>
+          <label id="goodsField">상조용품<select id="goodsChoice"><option value="">선택 전</option><option value="yes">신청</option><option value="no">미신청</option></select></label>
+        </div>
+        <label id="memberCountField">특별 유족 위로금 공제 대상 회원 수 (선택)<input type="number" id="memberCount" min="1" max="9999999" step="1" placeholder="모르면 비워 두세요"></label>
+      </div>
+    </form>
+    <div id="benefitOutput" aria-live="polite"></div>
+    <p class="callout"><b>사유 발생일부터 15일 이내 청구</b><br>신청한 달의 다음 달에 지급됩니다.<br><a href="tel:0559233055">총무 055-923-3055</a> · 야간과 휴무일에는 당직자가 접수합니다.</p>
+    <details id="benefitDocs"><summary>신청 순서와 준비 서류</summary>
+      <ul>
+        <li>총무에 먼저 전화해 소속·사번·성명·연락처, 발생일·내용·장소, 화환 수취와 홈넷 게시 여부를 알려 주세요. 개인정보는 이 계산기에 입력하지 마세요.</li>
+        <li>물품 배송은 해당 지역 장례지도사가 회원과 통화한 뒤 안내합니다.</li>
+        <li>상조금 지급신청서와 홈넷 기복휴가대장, 본인 통장 사본을 준비해 경영지원실 담당자에게 홈넷 사내메일로 보내세요.</li>
+        <li id="benefitProof">신청서 하단에는 결혼 시 청첩장, 장례 시 기복휴가신청서도 기재되어 있습니다. 제출 전 담당자에게 확인하세요.</li>
+      </ul>
+      <p class="fine">홈넷 → 자료실 → 경영지원실 → 총무부 → 후생업무 → 상조회</p>
+    </details>
+    <div class="fine">주택관리공단 상조회 「상조금품 신청 관련 안내」(2026. 1. 26.) 별표 1 · 특별휴가는 취업규칙 제25조(2026. 9. 22. 개정) 기준</div>
+  </section>
+</dialog>
+<dialog class="member-dialog" id="ideaDialog" aria-labelledby="ideaTitle">
+  <header><h2 id="ideaTitle">익명 제도개선 건의함</h2><button type="button" aria-label="건의함 닫기">×</button></header>
+  <section>
+    <p><b>일터에서 바꾸고 싶은 점을 들려주세요.</b><br>휴가 사용, 회의·회식 문화, 업무 분담 등 불편했던 점과 개선 방법을 충북지부에 제안할 수 있습니다.</p>
+    <p class="callout">예를 들어 “돌봄 일정과 겹치지 않게 정기 회의는 근무시간 안에 열어 주세요.”처럼 적어 주세요.</p>
+    <p class="fine">새 창에서 Google 설문지를 열고 제출하면 건의 내용과 제출 시각이 저장됩니다. 지부는 이메일을 수집하지 않습니다. 이름·사번·관리소명·연락처 등 개인을 짐작할 수 있는 정보는 적지 마세요.</p>
+    <p class="fine">개별 답변이나 사건 접수가 필요할 때는 고충상담원 또는 노동조합에 직접 문의해 주세요.</p>
+    <a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSfGTQLgv9-ejEk-d7UnQN6qAqBz7WNn91jzp_15YaTl4if24g/viewform?usp=header" target="_blank" rel="noopener noreferrer">건의 작성하기 · 새 창</a>
+  </section>
+</dialog>
+<script>
+(()=>{
+  const byId = id => document.getElementById(id);
+  const reasons = [
+    {name:'회원 본인 결혼', total:70, leave:5, wedding:true},
+    {name:'자녀 결혼', total:60, leave:1, wedding:true},
+    {name:'회원 본인 사망 · 업무상', total:3020, survivor:true},
+    {name:'회원 본인 사망 · 그 외', total:520, survivor:true},
+    {name:'배우자 사망', total:320, leave:5},
+    {name:'회원 부모 사망', total:80, leave:5},
+    {name:'배우자 부모 사망', total:80, leave:5},
+    {name:'자녀 사망', total:80, leave:3},
+    {name:'회원 조부모·외조부모 사망', goodsOnly:true, leave:3}
+  ];
+  const form = byId('benefitForm');
+  const reason = byId('benefitReason');
+  const output = byId('benefitOutput');
+  const docs = byId('benefitDocs');
+  const defaultProof = byId('benefitProof').textContent;
+  const money = value => value.toLocaleString('ko-KR')+'만 원';
+  const dateText = day => day.toISOString().slice(0,10).replaceAll('-', '. ');
+  for(const item of reasons) reason.add(new Option(item.name, item.name));
+
+  function addLine(parent, text, style='fine'){
+    const line = document.createElement('p');
+    line.className = style;
+    line.textContent = text;
+    parent.append(line);
+  }
+
+  function showDates(card){
+    const day = byId('benefitDay');
+    const claim = byId('benefitClaim');
+    let last;
+    if(day.value && day.validity.valid){
+      last = day.valueAsDate;
+      last.setUTCDate(last.getUTCDate()+14);
+      addLine(card, '청구 참고일 · '+dateText(last)+' (발생일을 첫날로 센 15일째입니다. 실제 마감일은 총무에 확인하세요.)');
+    }
+    if(!claim.value || !claim.validity.valid) return;
+    if(last && claim.value < day.value){
+      addLine(card,'신청일이 사유 발생일보다 빠릅니다. 날짜를 확인하세요.');
+      return;
+    }
+    if(last && claim.valueAsDate > last){
+      addLine(card,'청구 참고일이 지났습니다. 총무에 접수 가능 여부를 먼저 확인하세요.');
+      return;
+    }
+    const next = claim.valueAsDate;
+    next.setUTCMonth(next.getUTCMonth()+1, 1);
+    addLine(card,'지급 예정월 · '+next.getUTCFullYear()+'년 '+(next.getUTCMonth()+1)+'월');
+  }
+
+  function showBenefits(){
+    const item = reasons.find(row=>row.name===reason.value);
+    output.replaceChildren();
+    byId('benefitOptions').hidden = !item;
+    byId('benefitProof').textContent = defaultProof;
+    if(!item) return;
+    byId('benefitProof').textContent = '신청서 하단에는 '+(item.wedding?'청첩장':'기복휴가신청서')+'도 기재되어 있습니다. 제출 전 담당자에게 확인하세요.';
+    byId('goodsField').hidden = !!item.wedding;
+    byId('wreathField').hidden = !!(item.wedding || item.goodsOnly);
+    byId('memberCountField').hidden = !item.survivor;
+    const wreath = byId('wreathChoice').value;
+    const goods = byId('goodsChoice').value;
+    const card = document.createElement('div');
+    card.className = 'summary';
+    const amount = document.createElement('strong');
+    amount.className = 'figure';
+    amount.textContent = item.goodsOnly ? (goods==='no'?'35만 원 상당':'상조용품만 지급') : money(item.total);
+    card.append(item.name+' · 지급표 기준', amount);
+    if(item.wedding){
+      addLine(card,'축하화환 10만 원 상당 포함 · 화환을 뺀 금액 '+money(item.total-10));
+      if(item.name==='자녀 결혼') addLine(card,'신청서 예시에는 70만 원으로 표기되어 지급표와 다릅니다. 신청 전 총무에 확인하세요.','callout');
+    }else if(item.goodsOnly){
+      addLine(card,'근조화환은 제외됩니다. 상조용품을 신청하지 않으면 35만 원 상당을 지급합니다.');
+    }else{
+      addLine(card,'근조화환 10만 원 상당이 포함된 금액입니다. 상조용품도 신청할 수 있습니다.');
+      if(wreath && goods){
+        const cash = item.total-(wreath==='yes'?10:0)+(goods==='no'?35:0);
+        const parts = [money(item.total-10)];
+        if(wreath==='no') parts.push('조화 미신청분 10만 원');
+        if(goods==='no') parts.push('용품 미신청분 35만 원');
+        addLine(card,'신청 물품을 제외한 예상 지급액 · '+money(cash)+' 상당','callout');
+        addLine(card,parts.join(' + '));
+      }else{
+        addLine(card,'조화 미신청 시 10만 원, 상조용품 미신청 시 35만 원 상당을 지급합니다. 두 항목을 선택하면 예상 지급액이 표시됩니다.');
+      }
+    }
+    if(item.survivor){
+      const count = byId('memberCount');
+      const estimate = count.value && count.validity.valid ? money(count.valueAsNumber*2) : '공제 대상 회원 수 × 2만 원';
+      addLine(card,'별도 특별 유족 위로금 · '+estimate+' (공제액 전부)');
+      addLine(card,'수령 순위 · 배우자 → 자녀 → 부모 → 형제자매');
+    }
+    if(item.leave) addLine(card,'회원의 '+(item.wedding?'축하휴가':'기복휴가')+' · '+item.leave+'일');
+    showDates(card);
+    output.append(card);
+  }
+
+  form.onsubmit = event=>event.preventDefault();
+  form.oninput = event=>{
+    if(event.target===reason){
+      const selection = reason.value;
+      form.reset();
+      reason.value = selection;
+    }
+    showBenefits();
+  };
+  for(const dialog of document.querySelectorAll('.member-dialog')){
+    dialog.querySelector('header button').onclick = ()=>dialog.close();
+    dialog.addEventListener('close',()=>{
+      if(dialog.id==='benefitDialog'){
+        form.reset();
+        docs.open = false;
+        showBenefits();
+      }
+    });
+  }
+  byId('openBenefit').onclick = ()=>byId('benefitDialog').showModal();
+  byId('openIdea').onclick = ()=>byId('ideaDialog').showModal();
+})();
+</script>
+</body>
 </html>
 
